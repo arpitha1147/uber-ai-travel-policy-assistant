@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Travel & Policy Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Travel & Policy Assistant</h1>
+      <p>Ask about company travel policies, employee eligibility, or trip approvals.</p>
+    </header>
+
+    <section class="card form-card">
+      <label for="employee-id">Employee ID</label>
+      <input type="text" id="employee-id" placeholder="e.g., EMP001" value="EMP001" />
+
+      <label for="question">Ask your question</label>
+      <textarea id="question" rows="3" placeholder="e.g., Can I take an airport trip costing ₹2,500?"></textarea>
+
+      <div class="btn-row">
+        <button id="ask-btn" type="button">Ask Assistant</button>
+        <button id="clear-btn" type="button" class="secondary">Clear History</button>
+      </div>
+      <p id="error-box" class="error hidden"></p>
+    </section>
+
+    <section id="response-card" class="card hidden">
+      <h2>Assistant</h2>
+      <pre id="answer-text"></pre>
+      <div class="meta-row">
+        <span><strong>Policy Source:</strong> <span id="source-text">None</span></span>
+        <span><strong>Action:</strong> <span id="action-text">-</span></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Conversation History</h2>
+      <div id="history-list">
+        <p class="muted">No messages yet. Ask a question to get started!</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
